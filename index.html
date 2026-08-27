@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The intro sheet, not the page. On a first visit that is the first
+         surface the reader sees, and it is what the browser chrome should
+         match. -->
+    <meta name="theme-color" content="#ede5db" />
+    <meta name="color-scheme" content="light" />
+
+    <!--
+      The intro is a sheet of washi laid over the whole viewport, and React
+      paints it a beat after the document does. Washi is the logo's own ground
+      and a shade darker than the page under it, so without this the reader
+      gets a step in tone as the sheet arrives — small, but it is the exact thing this transition
+      exists to avoid. The decision is made here, before first paint, from the
+      same sessionStorage key <Preloader> reads. <Preloader> removes the class
+      on its way out; the `catch` errs towards showing it, matching the
+      component.
+
+      Nothing is preloaded from here any more. The intro used to open on the
+      brand mark and needed that 46kB file in hand before it could start, so
+      this script injected its <link rel=preload> — a static one would have
+      fired on every repeat visit, and the curtain runs once per session. The
+      sheet is now inline SVG and two data-URI textures, so there is no
+      request left to race.
+    -->
+    <script>
+        (function () {
+            var intro;
+            try {
+                intro =
+                    sessionStorage.getItem('nn-intro') !== 'seen' &&
+                    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            } catch (e) {
+                intro = true;
+            }
+            if (intro) document.documentElement.classList.add('intro');
+        })();
+    </script>
+
+    <!--
+      TODO before launch: the domain below is a placeholder. Every canonical,
+      Open Graph and structured-data URL on this page points at it, as do
+      public/robots.txt and public/sitemap.xml. Change them together.
+    -->
+
+    <!-- Primary -->
+    <title>NomadNinja — Small-Group Expeditions in Japan</title>
+    <meta name="description" content="Twelve people at most, walking the Kumano Kodō, the Northern Alps, Hokkaidō in deep winter, the Inland Sea and Yakushima. A bilingual guide, a local specialist who lives in the prefecture, and enough unscheduled hours for something unplanned to find you." />
+    <link rel="canonical" href="https://nomadninja.com/" />
+    <meta name="author" content="NomadNinja" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      The hero poster, fetched at the same priority as a stylesheet. It is the
+      LCP element on every first visit: the video behind it takes a moment to
+      decode a first frame, and on reduced motion the video is never requested
+      at all, so the poster is the whole hero.
+    -->
+    <link rel="preload" as="image" href="/media/hero-poster.webp" fetchpriority="high" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NomadNinja" />
+    <meta property="og:locale" content="en" />
+    <meta property="og:url" content="https://nomadninja.com/" />
+    <meta property="og:title" content="NomadNinja — Small-Group Expeditions in Japan" />
+    <meta property="og:description" content="Twelve people at most, a guide who has lived in the prefecture long enough to have opinions about it, and enough unscheduled hours that something unplanned can find you." />
+    <meta property="og:image" content="https://nomadninja.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The NomadNinja mark: a ninja on a rock before Mount Fuji and a red sun, inside a brush-drawn enso." />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NomadNinja — Small-Group Expeditions in Japan" />
+    <meta name="twitter:description" content="Twelve people at most, a guide who has lived in the prefecture long enough to have opinions about it, and enough unscheduled hours that something unplanned can find you." />
+    <meta name="twitter:image" content="https://nomadninja.com/og-image.png" />
+
+    <!--
+      Organisation and site identity. Kept in the document head rather than
+      injected at runtime, so it is present for crawlers that do not run
+      JavaScript.
+
+      NOTE: the routes listed below mirror the ROUTES array in src/lib/site.js.
+      No price is quoted anywhere, deliberately — quoting a figure to search
+      engines that you do not honour is worse than quoting none. Add `offers`
+      here only alongside real, published prices.
+    -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TravelAgency",
+          "@id": "https://nomadninja.com/#organization",
+          "name": "NomadNinja",
+          "alternateName": "Nomad Ninja",
+          "url": "https://nomadninja.com/",
+          "logo": "https://nomadninja.com/brand/nomadninja-mark-256.png",
+          "image": "https://nomadninja.com/og-image.png",
+          "slogan": "Travel. Explore. Conquer.",
+          "description": "Small-group expeditions in Japan, capped at twelve people, led by a bilingual guide with a local specialist who lives in the region year-round.",
+          "email": "hello@nomadninja.com",
+          "areaServed": { "@type": "Country", "name": "Japan" },
+          "knowsAbout": [
+            "Small group travel in Japan",
+            "Kumano Kodo pilgrimage routes",
+            "Japan Alps hut-to-hut trekking",
+            "Slow travel",
+            "Solo travellers"
+          ],
+          "makesOffer": [
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The Old Road", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Kumano Kodō, Wakayama, Japan" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The Spine", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Northern Alps, Nagano and Toyama, Japan" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "Snow Country", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Hokkaidō, Japan" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The Inland Sea", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Setouchi, Kagawa and Okayama, Japan" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The Vine Bridges", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Iya Valley, Tokushima, Japan" } } },
+            { "@type": "Offer", "itemOffered": { "@type": "TouristTrip", "name": "The Cedar Island", "touristType": "Small group", "itinerary": { "@type": "Place", "name": "Yakushima, Kagoshima, Japan" } } }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://nomadninja.com/#website",
+          "url": "https://nomadninja.com/",
+          "name": "NomadNinja",
+          "publisher": { "@id": "https://nomadninja.com/#organization" },
+          "inLanguage": "en"
+        }
+      ]
+    }
+    </script>
+
+    <!--
+      FAQPage schema. GENERATED — do not edit by hand.
+      Source of truth is the FAQS array in src/lib/site.js.
+      Regenerate with `npm run faq-schema` (also runs in `prebuild`).
+    -->
+    <!-- FAQ_SCHEMA:START -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": "https://nomadninja.com/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How big is a group?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Twelve at the absolute most, and usually nine. The number is not a marketing choice: it is the largest table a family-run minshuku will lay for one party, and the largest group a mountain hut will book together. Past twelve you stop eating in the same room, and a route through rural Japan quietly turns into a coach tour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to speak Japanese?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Every route is led by a bilingual guide and a local specialist, and you will be fine with nothing but arigatō gozaimasu and a willingness to point. We do send a one-page sheet before you fly — the six phrases that actually change how a day goes, and the two gestures worth knowing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I come on my own?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About half of every group does, which makes solo the norm rather than the brave exception. There is no single supplement on shared rooms. On the ryokan nights a private room is a straightforward add-on; on the mountain huts it does not exist, for anybody, and that includes us."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fit do I need to be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every route publishes its daily distance and ascent, and we would rather talk you out of one than watch you dread day four. The Alps traverse is five to eight hours on foot with a thousand metres of climb; the Inland Sea rarely passes three, most of it flat and much of it on a bicycle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is actually included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Beds, all ground transport inside Japan including the rail, your guide, permits and entry fees, and the meals listed on the route — which on the ryokan and hut nights means dinner and breakfast, because that is how those places work. International flights are not: you book those yourself and keep the airline, the routing and the miles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about tattoos and onsen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Still a real constraint at some baths, and pretending otherwise ruins an evening. We book private or tattoo-friendly onsen on every route where a bath is part of the night, and we say which is which on the itinerary before you pay. Nobody has to have that conversation at a reception desk in a towel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a route is cancelled?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If we cancel — too few people, or a typhoon that makes it unsafe — you choose between a full refund and a transfer to any other departure. If you cancel, the sliding scale is written into the booking terms before you pay anything."
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- FAQ_SCHEMA:END -->
+</head>
+<body>
+<div id="root"></div>
+<noscript>
+    <div style="max-width:40rem;margin:4rem auto;padding:0 1.5rem;font-family:system-ui,sans-serif;">
+        <h1>NomadNinja</h1>
+        <p>Small-group expeditions in Japan — twelve people at most, led by a bilingual guide with a local specialist who lives in the prefecture. This site needs JavaScript enabled; you can also reach us directly at <a href="mailto:hello@nomadninja.com">hello@nomadninja.com</a>.</p>
+    </div>
+</noscript>
+<script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

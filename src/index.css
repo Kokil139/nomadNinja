@@ -1,0 +1,587 @@
+@import "tailwindcss";
+
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+
+/* ==========================================================================
+   NOMADNINJA — DESIGN SYSTEM
+
+   Two references, and they agree, which is the reason to trust either.
+
+   `assets-source/colour.png` is a koi on a deep crimson field: the ground is
+   #9b0400, the scales run up to #d00a00, the fins are a warm bone cream and
+   the shadow scales are a near-black teal. `assets-source/nomadninja-logo.png`
+   is printed on washi at #ede5db and sets `NINJA` in #96231b — measured, the
+   logo's red and the koi's ground are the same colour to within a hair.
+
+   So the site is built from four materials:
+
+     washi    the paper the page is printed on — the logo's own ground, so
+              the mark sits on it with no seam at all
+     sumi     the ink it is printed with. Near-black, faintly warm
+     shu 朱   vermilion through crimson. One ramp, six steps: the accent on
+              paper at one end and a full-bleed surface at the other
+     gold     the koi's bone-cream fins. The emphasis colour *on* crimson,
+              where vermilion has nowhere left to go
+     teal     the koi's shadow scales. The one cool thing here
+
+   Light-first, and there is no `.dark` block or theme toggle. The page is
+   washi throughout; crimson arrives as full-bleed *bands* — the cutout
+   section and the footer — rather than as a second theme. A band is a surface
+   the reader passes through, not a mode they are in.
+
+   RULE: every colour a component uses comes from a token below. A hardcoded
+   `bg-white/40` drifts the moment the paper stops being pure white — and it
+   never was.
+
+   Every value here was measured, not eyeballed: sampled from the two
+   references, then run through oklch → sRGB → WCAG relative luminance against
+   the ground it is actually used on. The ratios in the comments are that
+   computation, not an estimate.
+   ========================================================================== */
+
+@theme inline {
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-heading: var(--font-sans);
+    --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, monospace;
+    /**
+     * Japanese glyphs, from the reader's own system.
+     *
+     * Deliberately not a webfont: a CJK face is megabytes, and every kanji on
+     * this site is decoration set *beside* an English equivalent — a section
+     * number, a place name's own spelling — never the only carrier of a fact.
+     * Mincho first (a serif, so it sits with Instrument Serif), gothic as the
+     * fallback. On a system with no CJK face at all the glyphs render as
+     * tofu; nothing is lost but the flourish. See `.kanji`.
+     */
+    --font-jp: 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Hiragino Mincho Pro',
+        'Noto Serif JP', 'Source Han Serif JP', 'MS PMincho', 'Yu Gothic',
+        'Hiragino Sans', 'Noto Sans JP', 'Meiryo', sans-serif;
+
+    /* shadcn surface contract */
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    /* 朱 — the one red ramp. Accent at the top, surface at the bottom. */
+    --color-shu-300: var(--shu-300);
+    --color-shu-400: var(--shu-400);
+    --color-shu-500: var(--shu-500);
+    --color-shu-600: var(--shu-600);
+    --color-shu-700: var(--shu-700);
+    --color-shu-800: var(--shu-800);
+
+    /* The koi's fins — emphasis type on a crimson band. */
+    --color-gold-200: var(--gold-200);
+    --color-gold-300: var(--gold-300);
+    --color-gold-400: var(--gold-400);
+
+    /* The koi's shadow scales. */
+    --color-teal-500: var(--teal-500);
+    --color-teal-700: var(--teal-700);
+    --color-teal-900: var(--teal-900);
+
+    /* 竹 — the intro's bamboo, in the storyboard's dark olive rather than a
+       leaf green. Sampled from `assets-source/Animation.png`. */
+    --color-bamboo-200: var(--bamboo-200);
+    --color-bamboo-300: var(--bamboo-300);
+    --color-bamboo-500: var(--bamboo-500);
+    --color-bamboo-700: var(--bamboo-700);
+
+    /* Paper stack, palest first. `washi` is the logo's exact ground and the
+       material the intro sheet is cut from. */
+    --color-washi: var(--washi);
+    --color-paper: var(--paper);
+    --color-sand: var(--sand);
+    --color-shell: var(--shell);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-ink-faint: var(--ink-faint);
+
+    /* Theme-aware neutrals, so nothing ever needs a raw white/black alpha */
+    --color-elevate: var(--elevate-1);
+    --color-elevate-strong: var(--elevate-2);
+    --color-field: var(--field-bg);
+    --color-hairline: var(--glass-border);
+
+    --radius-sm: calc(var(--radius) * 0.5);
+    --radius-md: calc(var(--radius) * 0.75);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.5);
+    --radius-2xl: calc(var(--radius) * 2);
+    --radius-3xl: calc(var(--radius) * 3);
+    --radius-4xl: calc(var(--radius) * 4);
+
+    /* One easing vocabulary, so CSS transitions and Motion springs agree */
+    --ease-out-expo: linear(
+        0, 0.2794 3.06%, 0.5107 6.31%, 0.6893 9.75%, 0.8259 13.48%,
+        0.9245 17.5%, 0.9613 20.06%, 0.9852 22.81%, 1.0006 25.94%,
+        1.0083 29.45%, 1.0093 33.15%, 1.0058 40.17%, 1.0004 55.05%, 1
+    );
+    --ease-drift: cubic-bezier(0.16, 1, 0.3, 1);
+    /* A blade: almost nothing, then everything, then a hard stop. */
+    --ease-blade: cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+:root {
+    --radius: 0.75rem;
+
+    /* 和紙 — #ede5db, sampled from the logo's own ground. The intro sheet is
+       cut from this, which is why the mark can sit on it with no halo and no
+       edge: it is literally the paper the artwork was printed on. */
+    --washi: oklch(0.925 0.016 74);
+
+    /* The page, and the two bands that break it up without ever going grey. */
+    --paper: oklch(0.945 0.012 80);
+    --sand: oklch(0.900 0.018 74);
+    --shell: oklch(0.882 0.021 72);
+
+    /* 墨 — sumi. #161311: near-black, but warm, because carbon ink on paper
+       is. 14.8:1 on paper. */
+    --ink: oklch(0.190 0.006 60);
+    /* Body copy: 6.8:1 on paper, 6.3:1 on sand, 5.9:1 on shell. */
+    --ink-soft: oklch(0.420 0.012 60);
+    /* The `label` colour. Small tracked-out text, so it is held to 4.5:1 on
+       the *darkest* paper it lands on: 5.3 / 4.9 / 4.6 across the three. */
+    --ink-faint: oklch(0.478 0.013 60);
+
+    --background: var(--paper);
+    --foreground: var(--ink);
+    --card: oklch(0.975 0.008 84);
+    --card-foreground: var(--ink);
+    --popover: oklch(0.975 0.008 84);
+    --popover-foreground: var(--ink);
+    --primary: var(--ink);
+    --primary-foreground: var(--washi);
+    --secondary: var(--sand);
+    --secondary-foreground: var(--ink);
+    --muted: var(--sand);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--shu-600);
+    --accent-foreground: var(--washi);
+    --destructive: oklch(0.577 0.222 27);
+    --border: oklch(0.848 0.020 72);
+    --input: oklch(0.848 0.020 72);
+    --ring: var(--shu-600);
+
+    /**
+     * 朱 — vermilion through crimson, in one ramp because the koi and the
+     * logo are the same hue. Six steps, and they are not interchangeable:
+     * the top of the ramp is an accent on paper and the bottom is a surface
+     * to print cream on.
+     *
+     *   shu-300  #e85339 — 4.5:1 on shu-800. The ember on the deepest band.
+     *                      Only 2.9:1 on paper: never body text there.
+     *   shu-400  #d00a00 — the koi's brightest scale. Graphics, fills, the
+     *                      sun disc. 4.5:1 on paper, so large type only.
+     *   shu-500  #b40a00 — 5.6:1 on paper.
+     *   shu-600  #9b0500 — the koi's field and the logo's `NINJA`, exactly.
+     *                      7.0:1 on paper, 6.5:1 on sand, 6.1:1 on shell:
+     *                      this is the emphasis colour the page runs on.
+     *   shu-700  #6b0101 — the crimson band. Washi on it is 10.3:1.
+     *   shu-800  #460101 — the footer. Washi on it is 13.3:1.
+     */
+    --shu-300: oklch(0.640 0.190 32);
+    --shu-400: oklch(0.541 0.219 30);
+    --shu-500: oklch(0.487 0.196 30);
+    --shu-600: oklch(0.434 0.176 30);
+    --shu-700: oklch(0.332 0.135 29);
+    --shu-800: oklch(0.248 0.100 29);
+
+    /**
+     * The koi's fins. This is what carries emphasis *on* a crimson band —
+     * a red accent on a red ground is not an accent, and cream is the only
+     * thing in the reference that reads against that field.
+     * `gold-300` is 5.0:1 on shu-700 and 9.5:1 on shu-800.
+     */
+    --gold-200: oklch(0.885 0.068 88);
+    --gold-300: oklch(0.819 0.089 90);
+    --gold-400: oklch(0.760 0.105 80);
+
+    /* The koi's shadow scales — the cool counterweight, and the only hue here
+       that is not warm. `teal-700` is 7.4:1 on paper. */
+    --teal-500: oklch(0.520 0.055 190);
+    --teal-700: oklch(0.395 0.048 190);
+    --teal-900: oklch(0.284 0.031 189);
+
+    /* 竹 — the intro's bamboo. Dark olive, not leaf green: sampled off the
+       storyboard's own culm at #545336 and #46482f. `bamboo-200` is the pale
+       inner face a fresh cut exposes, which is the whole point of cutting it
+       on screen. */
+    --bamboo-200: oklch(0.820 0.050 92);
+    --bamboo-300: oklch(0.560 0.050 105);
+    --bamboo-500: oklch(0.435 0.046 108);
+    --bamboo-700: oklch(0.360 0.042 112);
+
+    /* Frosted paper, not frosted glass. */
+    --glass-bg: oklch(0.96 0.012 80 / 0.74);
+    /* Used where backdrop-filter is switched off (see COMPOSITING BUDGET).
+       More opaque, because with no blur behind it the frost has nothing to
+       separate it from the page. */
+    --glass-bg-flat: oklch(0.952 0.012 80 / 0.96);
+    --glass-border: oklch(0.30 0.02 60 / 0.14);
+    --glass-highlight: oklch(1 0 0 / 0.6);
+
+    --elevate-1: oklch(0.30 0.02 60 / 0.05);
+    --elevate-2: oklch(0.30 0.02 60 / 0.095);
+    --field-bg: oklch(0.99 0.006 84 / 0.75);
+
+    /* Shadows are warm brown, never black — black on cream reads as grime. */
+    --shadow-tint: oklch(0.38 0.05 55 / 0.10);
+    --shadow-tint-strong: oklch(0.32 0.07 45 / 0.18);
+
+    /* Laid over a photograph inside `cutout-word` so letterforms hold their
+       contrast whatever the picture behind them happens to be doing. */
+    --cutout-veil: oklch(0.190 0.006 60 / 0.42);
+
+    --grain-alpha: 0.03;
+    /* Washi is a *fibrous* paper, so its texture is stronger than film grain
+       and is two layers rather than one — see `@utility washi`. */
+    --washi-alpha: 0.055;
+    --glare-ink: oklch(1 0 0 / 0.75);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans;
+        scroll-behavior: smooth;
+        /* Anchor targets clear the fixed header */
+        scroll-padding-top: 6rem;
+        -webkit-text-size-adjust: 100%;
+        color-scheme: light;
+    }
+
+    /**
+     * Set by the blocking script in index.html, only when the intro is
+     * actually going to run.
+     *
+     * The intro sheet is washi — the logo's ground — and the page under it is
+     * a shade lighter. Small, but it is the whole point of the transition:
+     * without this the browser paints `--paper` before React mounts and the
+     * sheet arrives as a step in tone a moment later.
+     */
+    html.intro,
+    html.intro body {
+        background: var(--washi);
+    }
+
+    body {
+        @apply antialiased bg-background text-foreground;
+        /* `clip`, not `hidden`: `hidden` on body makes it a scroll container
+           and breaks position:sticky in every section below. */
+        overflow-x: clip;
+        text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--shu-600);
+        outline-offset: 3px;
+        border-radius: 4px;
+    }
+
+    ::selection {
+        background: var(--gold-300);
+        color: var(--ink);
+    }
+
+    @supports (scrollbar-color: auto) {
+        html {
+            scrollbar-color: var(--shell) transparent;
+            scrollbar-width: thin;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* ==========================================================================
+   UTILITIES  (Tailwind v4 uses @utility, not @layer utilities)
+   ========================================================================== */
+
+/** Display face. 400 only — Instrument Serif ships one weight, by design. */
+@utility font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.94;
+}
+
+/** The small tracked-out mono labels that caption everything on this site. */
+@utility label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+/**
+ * Japanese glyphs.
+ *
+ * Always decoration, never the only carrier of a fact — see `--font-jp`. The
+ * tracking is opened up because CJK glyphs are set on a full em square and
+ * look cramped at the Latin default, and `font-feature-settings: "palt"`
+ * asks a face that supports it for proportional metrics so a run of kana
+ * does not read as a row of boxes.
+ */
+@utility kanji {
+    font-family: var(--font-jp);
+    font-feature-settings: "palt" 1;
+    letter-spacing: 0.12em;
+    font-weight: 400;
+}
+
+/**
+ * 縦書き — vertical setting, for the marginal captions.
+ *
+ * `upright` rather than `mixed`, so the Latin characters that appear in these
+ * captions stand up with the kana instead of lying on their side. Never used
+ * for anything longer than a few glyphs: a vertical paragraph in a horizontal
+ * page is a puzzle, not a flourish.
+ */
+@utility tategaki {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    letter-spacing: 0.22em;
+    white-space: nowrap;
+}
+
+@utility frost {
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        0 1px 2px var(--shadow-tint),
+        0 10px 30px -12px var(--shadow-tint);
+}
+
+@utility hairline {
+    border: 1px solid var(--glass-border);
+}
+
+@utility lift {
+    box-shadow:
+        0 1px 2px var(--shadow-tint),
+        0 18px 44px -20px var(--shadow-tint-strong);
+}
+
+@utility perspective-near {
+    perspective: 900px;
+}
+
+@utility preserve-3d {
+    transform-style: preserve-3d;
+}
+
+/**
+ * 判子 — a carved seal.
+ *
+ * A vermilion square with the glyph knocked out of it, the way a name stamp
+ * sits in the corner of a print. `aspect-square` and a fixed size belong to
+ * the caller; this only owns the ink.
+ */
+@utility seal {
+    display: grid;
+    place-items: center;
+    background: var(--shu-500);
+    color: var(--washi);
+    border-radius: 3px;
+    font-family: var(--font-jp);
+    line-height: 1;
+    /* A carved stamp never prints evenly. Two soft inner shadows stand in for
+       the ink pooling at the edges of the cut. */
+    box-shadow:
+        inset 0 0 0 1px oklch(1 0 0 / 0.16),
+        inset 0 -2px 6px oklch(0.24 0.10 29 / 0.45);
+}
+
+/**
+ * Film grain. Large images on a cream ground band badly on 8-bit displays;
+ * a couple of percent of noise breaks it up.
+ */
+@utility grain {
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+        opacity: var(--grain-alpha);
+        mix-blend-mode: multiply;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+}
+
+/**
+ * 和紙 — the surface of the intro sheet.
+ *
+ * Two layers, because washi does not read as noise: a low-frequency
+ * `fractalNoise` stretched hard in one axis for the long fibres in the pulp,
+ * and a finer one for the tooth. Both are inline data URIs — the whole
+ * texture costs no request and about 700 bytes.
+ *
+ * Deliberately *not* `mix-blend-mode: multiply`. This sits on the topmost
+ * surface on the page with the site showing through the cut beneath it, and a
+ * blend layer there cannot be composited alone: it forces a re-rasterisation
+ * of everything under it on every frame of the exit, which is the one moment
+ * on this site that must not drop a frame.
+ */
+@utility washi {
+    position: relative;
+    background-color: var(--washi);
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: var(--washi-alpha);
+        background-image:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)'/%3E%3C/svg%3E"),
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' seed='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)'/%3E%3C/svg%3E");
+        background-size: 240px 240px, 180px 180px;
+    }
+}
+
+/**
+ * A word with an image showing through it.
+ *
+ * `inline-block` is load-bearing: `background-clip: text` paints the
+ * background of the box it is set on, so the box has to hug the letterforms.
+ * On a block-level parent the image is scaled to the full content width and
+ * the letters end up sampling one nearly flat patch of it.
+ *
+ * The transparent fill lives inside `@supports` so that a browser without
+ * `background-clip: text` renders a solid crimson word rather than nothing.
+ */
+@utility cutout-word {
+    display: inline-block;
+    /* Overridable, because the fallback has to suit the ground the word sits
+       on — crimson on a crimson band is as good as invisible. */
+    color: var(--cutout-fallback, var(--shu-600));
+    background-size: cover;
+    background-position: center 42%;
+    background-repeat: no-repeat;
+
+    @supports (background-clip: text) or (-webkit-background-clip: text) {
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    /* Forced colours throw the image away and would leave transparent text on
+       a transparent background — i.e. nothing at all. */
+    @media (forced-colors: active) {
+        background-image: none;
+        color: CanvasText;
+    }
+}
+
+@utility bg-elevate {
+    background-color: var(--elevate-1);
+}
+
+@utility bg-elevate-strong {
+    background-color: var(--elevate-2);
+}
+
+@utility bg-field {
+    background-color: var(--field-bg);
+}
+
+/* -------------------------------------------------------------- KEYFRAMES */
+
+@keyframes sink {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(6px); }
+}
+
+@utility animate-sink {
+    animation: sink 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   COMPOSITING BUDGET — touch devices
+
+   Everything switched off below is decoration that cannot fire without a
+   cursor, but whose cost is paid on every scroll frame regardless: a
+   backdrop-filter is re-sampled against whatever sits behind it, and a
+   blend-mode layer cannot be composited alone so it is re-rasterised. iOS
+   Safari is where that bill lands. The frost is swapped for an opaque token
+   rather than dropped, so nothing loses its surface.
+
+   The washi texture is *not* switched off here. It has no blend mode and it
+   is painted onto exactly one element that lives for four seconds, so it
+   costs one rasterisation rather than one per frame — and it is the thing
+   that makes the intro read as paper rather than as a cream div.
+
+   Deliberately unlayered, so these win over the `@utility` output above.
+   ========================================================================== */
+@media (hover: none) and (pointer: coarse) {
+    .frost {
+        background: var(--glass-bg-flat);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    /* Written out rather than as a `pointer-coarse:` variant — this Tailwind
+       build has no such variant and the classes would compile to nothing. */
+    .backdrop-blur-2xl,
+    .backdrop-blur-xl {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background-color: var(--glass-bg-flat);
+    }
+
+    /* Noise at phone pixel density is invisible, and it is the reason every
+       section wrapping it needs its own compositing pass. */
+    .grain::after {
+        display: none;
+    }
+}

@@ -1,0 +1,5 @@
+# https://nomadninja.com
+User-agent: *
+Allow: /
+
+Sitemap: https://nomadninja.com/sitemap.xml

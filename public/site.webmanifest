@@ -1,0 +1,22 @@
+{
+  "name": "NomadNinja",
+  "short_name": "NomadNinja",
+  "description": "Small-group expeditions in Japan. Twelve people at most.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ede5db",
+  "theme_color": "#ede5db",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

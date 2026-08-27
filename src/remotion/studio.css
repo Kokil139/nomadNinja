@@ -1,0 +1,44 @@
+/**
+ * Tokens for Remotion Studio and for `remotion render`.
+ *
+ * The composition paints with `var(--ink)`, `var(--washi)` and the rest, which
+ * on the site are defined in `src/index.css` and inherited from `:root`.
+ * Outside the site there is no such root, so a render would come out with
+ * every fill resolving to nothing.
+ *
+ * These are the same values as the site's tokens, and they are the *only*
+ * duplicate of them in the tree. Keep them in step, or a rendered file will
+ * disagree with the page it is a preview of.
+ */
+:root {
+    --washi: oklch(0.925 0.016 74);
+    --ink: oklch(0.190 0.006 60);
+    --ink-soft: oklch(0.420 0.012 60);
+    --shu-400: oklch(0.541 0.219 30);
+    --shu-500: oklch(0.487 0.196 30);
+    --shu-600: oklch(0.434 0.176 30);
+    --bamboo-200: oklch(0.820 0.050 92);
+    --bamboo-300: oklch(0.560 0.050 105);
+    --bamboo-500: oklch(0.435 0.046 108);
+    --bamboo-700: oklch(0.360 0.042 112);
+    --washi-alpha: 0.055;
+}
+
+/* The intro's paper flaps carry the site's `.washi` utility. Studio has no
+   Tailwind, so the texture is restated here rather than lost. */
+.washi {
+    position: relative;
+    background-color: var(--washi);
+}
+
+.washi::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--washi-alpha);
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.9' numOctaves='2' seed='7'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23f)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' seed='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-size: 240px 240px, 180px 180px;
+}
